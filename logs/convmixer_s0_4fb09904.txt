@@ -1,0 +1,31 @@
+/content/dl-b8-convmixer/train.py:114: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler()
+/content/dl-b8-convmixer/train.py:128: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+/content/dl-b8-convmixer/train.py:148: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[ConvMixer] Epoch: 0 | Train Acc: 0.3956, Test Acc: 0.5486, Time: 69.8, lr: 0.005000
+[ConvMixer] Epoch: 1 | Train Acc: 0.6044, Test Acc: 0.6445, Time: 67.7, lr: 0.010000
+[ConvMixer] Epoch: 2 | Train Acc: 0.6879, Test Acc: 0.6897, Time: 67.7, lr: 0.015000
+[ConvMixer] Epoch: 3 | Train Acc: 0.7310, Test Acc: 0.7459, Time: 67.6, lr: 0.020000
+[ConvMixer] Epoch: 4 | Train Acc: 0.7584, Test Acc: 0.7770, Time: 67.7, lr: 0.025000
+[ConvMixer] Epoch: 5 | Train Acc: 0.7704, Test Acc: 0.7697, Time: 67.6, lr: 0.030000
+[ConvMixer] Epoch: 6 | Train Acc: 0.7845, Test Acc: 0.7598, Time: 67.6, lr: 0.035000
+[ConvMixer] Epoch: 7 | Train Acc: 0.7923, Test Acc: 0.7730, Time: 67.6, lr: 0.040000
+[ConvMixer] Epoch: 8 | Train Acc: 0.7998, Test Acc: 0.8001, Time: 67.5, lr: 0.045000
+[ConvMixer] Epoch: 9 | Train Acc: 0.8092, Test Acc: 0.7947, Time: 67.5, lr: 0.050000
+[ConvMixer] Epoch: 10 | Train Acc: 0.8198, Test Acc: 0.8286, Time: 67.5, lr: 0.045250
+[ConvMixer] Epoch: 11 | Train Acc: 0.8340, Test Acc: 0.8308, Time: 67.6, lr: 0.040500
+[ConvMixer] Epoch: 12 | Train Acc: 0.8514, Test Acc: 0.8710, Time: 67.6, lr: 0.035750
+[ConvMixer] Epoch: 13 | Train Acc: 0.8615, Test Acc: 0.8733, Time: 67.6, lr: 0.031000
+[ConvMixer] Epoch: 14 | Train Acc: 0.8744, Test Acc: 0.8699, Time: 67.5, lr: 0.026250
+[ConvMixer] Epoch: 15 | Train Acc: 0.8826, Test Acc: 0.8938, Time: 67.6, lr: 0.021500
+[ConvMixer] Epoch: 16 | Train Acc: 0.8929, Test Acc: 0.8998, Time: 67.5, lr: 0.016750
+[ConvMixer] Epoch: 17 | Train Acc: 0.9052, Test Acc: 0.9136, Time: 67.6, lr: 0.012000
+[ConvMixer] Epoch: 18 | Train Acc: 0.9175, Test Acc: 0.9090, Time: 67.6, lr: 0.007250
+[ConvMixer] Epoch: 19 | Train Acc: 0.9284, Test Acc: 0.9192, Time: 67.8, lr: 0.002500
+[ConvMixer] Epoch: 20 | Train Acc: 0.9350, Test Acc: 0.9215, Time: 67.7, lr: 0.002000
+[ConvMixer] Epoch: 21 | Train Acc: 0.9387, Test Acc: 0.9233, Time: 67.5, lr: 0.001500
+[ConvMixer] Epoch: 22 | Train Acc: 0.9413, Test Acc: 0.9225, Time: 67.5, lr: 0.001000
+[ConvMixer] Epoch: 23 | Train Acc: 0.9431, Test Acc: 0.9232, Time: 67.6, lr: 0.000500
+[ConvMixer] Epoch: 24 | Train Acc: 0.9441, Test Acc: 0.9238, Time: 67.5, lr: 0.000000
