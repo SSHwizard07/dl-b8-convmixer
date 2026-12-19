@@ -60,6 +60,32 @@ done
 
 ## 3. Environment & Compute
 
+### Local patch size × depth sweep (Apple Silicon)
+
+The [local configuration](configs/patch_depth_mps.json) pairs patch sizes 2, 4 and 8 with depths 4, 8 and 16. All nine configurations train on Apple M3 Max (30 GPU cores, 36 GB unified memory, macOS 27.0.1) using MPS and FP32. This includes a fresh run for patch size 2 and depth 8. The T4 seed 0 score remains part of the separate three-seed baseline.
+
+On a new Mac, use Python 3.11.9 and install the [local package versions](requirements.txt) once.
+
+```bash
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+From the repository root, preview the commands or start the sweep.
+
+```bash
+.venv/bin/python run_patch_depth.py --dry-run
+caffeinate -i .venv/bin/python run_patch_depth.py
+```
+
+Keep the lid open. CIFAR-10 is cached under `data/`. Each run uses seed 0, 25 epochs, batch size 512, width 256, kernel size 5 and the training settings in `run.py`. The primary metric is test accuracy at epoch 25. Compare it with MACs per image. Keep the T4 speed comparison separate.
+
+Each configuration writes `logs/mps_patch<P>_depth<D>_s0_<id>.txt` and metrics in the local MLflow experiment `convmixer-patch-depth-mps` in `mlflow.db`. Repeat the same command after an interruption. Completed configurations with matching parameters, a log and all 25 test accuracy measurements are skipped. An interrupted configuration restarts at epoch 1. No model checkpoints are saved.
+
+See the [decision journal](DECISIONS.md) and [report draft](report/patch_depth.md) for the change in hardware and its implications.
+
+### Colab baseline and original T4 workflow
+
 - Environment: Google Colab, NVIDIA Tesla T4 (15 GB VRAM)
 - Framework: PyTorch, torchvision
 - Experiment tracking: MLflow (local SQLite)
@@ -67,7 +93,7 @@ done
 - Baseline: ConvMixer-256/8, 25 epochs, batch size 512
 - Training time: 21 minutes for the original R0, about 28 minutes per run in the fixed-seed session
 
-The [Colab notebook](dl_b8_baseline.ipynb) calls `run.py`. Select a T4 GPU, choose one experiment in the first code cell, then run all cells. The default `patch_depth` mode trains eight configurations and reuses the seed 0 baseline for patch size 2 and depth 8. The notebook downloads `patch_depth.zip` at the end. Enable `save_to_drive` to back up the archive after each completed run.
+The [Colab notebook](dl_b8_baseline.ipynb) calls `run.py`. Select a T4 GPU, choose one experiment in the first code cell, then run all cells. Its original `patch_depth` mode trains eight configurations and reuses the T4 seed 0 baseline. Use the local script above for the nine-run MPS sweep. Keep results from the two environments separate.
 
 ## 4. Fixes & Experiments
 

@@ -11,3 +11,5 @@ checkpoints/
 mlflow.db
 mlflow.db-*
 mlartifacts/
+mlruns/
+logs/mps-test_*.txt
