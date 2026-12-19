@@ -1,0 +1,13 @@
+{
+  "patch_sizes": [2, 4, 8],
+  "depths": [4, 8, 16],
+  "training": {
+    "device": "mps",
+    "seed": 0,
+    "epochs": 25,
+    "batch-size": 512,
+    "hdim": 256,
+    "conv-ks": 5,
+    "workers": 2
+  }
+}
