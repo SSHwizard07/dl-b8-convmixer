@@ -5,3 +5,4 @@ numpy==2.4.6
 Pillow==13.0.0
 mlflow==3.18.0
 matplotlib==3.11.2
+fvcore==0.1.5.post20221221

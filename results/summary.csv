@@ -1,0 +1,17 @@
+experiment,model,device,precision,seed,patch_size,depth,parameters,macs,train_acc_pct,test_acc_pct,mean_epoch_s,total_epoch_s,run_id_prefix,log
+original,ConvMixer,cuda,AMP,,2,8,594186,148113920,94.33,92.74,50.3,1257.4,,logs/original/r0-baseline.txt
+baseline_cuda,ConvMixer,cuda,AMP,0,2,8,594186,148113920,94.41,92.38,67.68,1692.0,4fb09904,logs/baseline_cuda/convmixer_s0_4fb09904.txt
+baseline_cuda,ConvMixer,cuda,AMP,1,2,8,594186,148113920,94.37,92.26,67.77,1694.3,38c946a5,logs/baseline_cuda/convmixer_s1_38c946a5.txt
+baseline_cuda,ConvMixer,cuda,AMP,2,2,8,594186,148113920,94.23,92.49,67.79,1694.7,f9146fcf,logs/baseline_cuda/convmixer_s2_f9146fcf.txt
+baseline_mps,ConvMixer,mps,FP32,0,2,8,594186,148113920,94.20,92.15,49.44,1235.9,bb82d33b,logs/baseline_mps/mps_convmixer_s0_bb82d33b.txt
+baseline_mps,ConvMixer,mps,FP32,1,2,8,594186,148113920,94.30,92.37,48.44,1211.1,2cce3e22,logs/baseline_mps/mps_convmixer_s1_2cce3e22.txt
+baseline_mps,ConvMixer,mps,FP32,2,2,8,594186,148113920,94.29,92.36,67.42,1685.6,1b5f4fa7,logs/baseline_mps/mps_convmixer_s2_1b5f4fa7.txt
+patch_depth,ConvMixer,mps,FP32,0,2,4,300298,74451456,92.33,91.03,26.22,655.5,d3754cd1,logs/patch_depth/mps_patch2_depth4_s0_d3754cd1.txt
+patch_depth,ConvMixer,mps,FP32,0,2,8,594186,148113920,94.20,92.15,48.46,1211.5,ddf0fc53,logs/patch_depth/mps_patch2_depth8_s0_ddf0fc53.txt
+patch_depth,ConvMixer,mps,FP32,0,2,16,1181962,295438848,92.86,91.70,122.86,3071.5,1ee80c57,logs/patch_depth/mps_patch2_depth16_s0_1ee80c57.txt
+patch_depth,ConvMixer,mps,FP32,0,4,4,309514,19204608,87.66,87.50,9.4,235.1,a9329584,logs/patch_depth/mps_patch4_depth4_s0_a9329584.txt
+patch_depth,ConvMixer,mps,FP32,0,4,8,603402,37620224,89.57,88.30,17.6,439.9,9e450b86,logs/patch_depth/mps_patch4_depth8_s0_9e450b86.txt
+patch_depth,ConvMixer,mps,FP32,0,4,16,1191178,74451456,88.32,88.17,33.83,845.7,42eb1ecf,logs/patch_depth/mps_patch4_depth16_s0_42eb1ecf.txt
+patch_depth,ConvMixer,mps,FP32,0,8,4,346378,5392896,76.71,77.98,4.56,114.1,5ab55343,logs/patch_depth/mps_patch8_depth4_s0_5ab55343.txt
+patch_depth,ConvMixer,mps,FP32,0,8,8,640266,9996800,76.90,77.77,5.54,138.6,44fecc81,logs/patch_depth/mps_patch8_depth8_s0_44fecc81.txt
+patch_depth,ConvMixer,mps,FP32,0,8,16,1228042,19204608,76.07,77.66,10.6,265.0,48250986,logs/patch_depth/mps_patch8_depth16_s0_48250986.txt

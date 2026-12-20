@@ -24,6 +24,8 @@ def completed(client, name, params):
         if any(run.data.params.get(k) != str(v) for k, v in params.items()):
             continue
         log = ROOT / "logs" / f"{name}_{run.info.run_id[:8]}.txt"
+        if not log.is_file():
+            log = ROOT / "logs" / "patch_depth" / log.name
         scores = client.get_metric_history(run.info.run_id, "test_acc")
         if log.is_file() and sorted(m.step for m in scores) == list(range(params["epochs"])):
             return True

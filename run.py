@@ -1,4 +1,5 @@
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -10,11 +11,8 @@ parser.add_argument("--run-name", default="baseline")
 parser.add_argument("--experiment", default="convmixer-cifar10")
 args, extra = parser.parse_known_args()
 
-defaults = [
-    "--lr-max=0.05", "--ra-n=2", "--ra-m=12",
-    "--wd=0.005", "--scale=1.0", "--jitter=0",
-    "--reprob=0"
-]
+recipe = json.loads((Path(__file__).parent / "configs/baseline.json").read_text())["recipe"]
+defaults = [f"--{key}={value}" for key, value in recipe.items()]
 cmd = [sys.executable, "-u", "train.py", *defaults, *extra]
 
 params = {}

@@ -1,0 +1,18 @@
+{
+  "seeds": [0, 1, 2],
+  "patch_size": 2,
+  "depth": 8,
+  "epochs": 25,
+  "batch_size": 512,
+  "width": 256,
+  "kernel_size": 5,
+  "recipe": {
+    "lr-max": 0.05,
+    "ra-n": 2,
+    "ra-m": 12,
+    "wd": 0.005,
+    "scale": 1.0,
+    "jitter": 0,
+    "reprob": 0
+  }
+}

@@ -1,0 +1,26 @@
+Device: mps | PyTorch: 2.15.0 | torchvision: 0.29.2
+[ConvMixer] Epoch: 0 | Train Acc: 0.3984, Test Acc: 0.5358, Time: 52.6, lr: 0.005000
+[ConvMixer] Epoch: 1 | Train Acc: 0.6180, Test Acc: 0.6126, Time: 48.2, lr: 0.010000
+[ConvMixer] Epoch: 2 | Train Acc: 0.6949, Test Acc: 0.7045, Time: 48.2, lr: 0.015000
+[ConvMixer] Epoch: 3 | Train Acc: 0.7342, Test Acc: 0.7237, Time: 48.2, lr: 0.020000
+[ConvMixer] Epoch: 4 | Train Acc: 0.7583, Test Acc: 0.7798, Time: 48.1, lr: 0.025000
+[ConvMixer] Epoch: 5 | Train Acc: 0.7694, Test Acc: 0.7210, Time: 48.1, lr: 0.030000
+[ConvMixer] Epoch: 6 | Train Acc: 0.7829, Test Acc: 0.7904, Time: 48.1, lr: 0.035000
+[ConvMixer] Epoch: 7 | Train Acc: 0.7962, Test Acc: 0.7605, Time: 48.2, lr: 0.040000
+[ConvMixer] Epoch: 8 | Train Acc: 0.8019, Test Acc: 0.8027, Time: 48.1, lr: 0.045000
+[ConvMixer] Epoch: 9 | Train Acc: 0.8067, Test Acc: 0.7929, Time: 48.1, lr: 0.050000
+[ConvMixer] Epoch: 10 | Train Acc: 0.8196, Test Acc: 0.8443, Time: 48.1, lr: 0.045250
+[ConvMixer] Epoch: 11 | Train Acc: 0.8395, Test Acc: 0.8165, Time: 48.1, lr: 0.040500
+[ConvMixer] Epoch: 12 | Train Acc: 0.8509, Test Acc: 0.8675, Time: 48.1, lr: 0.035750
+[ConvMixer] Epoch: 13 | Train Acc: 0.8640, Test Acc: 0.8748, Time: 48.1, lr: 0.031000
+[ConvMixer] Epoch: 14 | Train Acc: 0.8731, Test Acc: 0.8918, Time: 48.1, lr: 0.026250
+[ConvMixer] Epoch: 15 | Train Acc: 0.8858, Test Acc: 0.8942, Time: 48.1, lr: 0.021500
+[ConvMixer] Epoch: 16 | Train Acc: 0.8984, Test Acc: 0.8953, Time: 48.1, lr: 0.016750
+[ConvMixer] Epoch: 17 | Train Acc: 0.9078, Test Acc: 0.9077, Time: 48.1, lr: 0.012000
+[ConvMixer] Epoch: 18 | Train Acc: 0.9207, Test Acc: 0.9132, Time: 48.1, lr: 0.007250
+[ConvMixer] Epoch: 19 | Train Acc: 0.9272, Test Acc: 0.9177, Time: 48.2, lr: 0.002500
+[ConvMixer] Epoch: 20 | Train Acc: 0.9348, Test Acc: 0.9217, Time: 50.2, lr: 0.002000
+[ConvMixer] Epoch: 21 | Train Acc: 0.9383, Test Acc: 0.9231, Time: 49.2, lr: 0.001500
+[ConvMixer] Epoch: 22 | Train Acc: 0.9406, Test Acc: 0.9237, Time: 48.4, lr: 0.001000
+[ConvMixer] Epoch: 23 | Train Acc: 0.9421, Test Acc: 0.9246, Time: 48.1, lr: 0.000500
+[ConvMixer] Epoch: 24 | Train Acc: 0.9430, Test Acc: 0.9237, Time: 48.2, lr: 0.000000
