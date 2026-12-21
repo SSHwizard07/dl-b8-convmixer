@@ -147,6 +147,36 @@ def compute_cost(acc, macs, patches, depths):
     save(fig, "accuracy_vs_mac")
 
 
+def models(rows):
+    groups = [("ConvMixer", "baseline_mps", "aug_weak"), ("ResNet-44", "baselines", "aug_weak"),
+              ("ViT", "baselines", "aug_weak")]
+    data = []
+    for model, strong, weak in groups:
+        s = [float(r["test_acc_pct"]) for r in rows if r["experiment"] == strong and r["model"] == model]
+        w = [float(r["test_acc_pct"]) for r in rows if r["experiment"] == weak and r["model"] == model]
+        data.append((model, s, w))
+    if any(len(s) < 3 for _, s, _ in data):
+        return
+    fig, ax = plt.subplots(figsize=(8.6, 3.6), layout="constrained")
+    axes_grid(ax)
+    ax.set_title("Test accuracy by model and augmentation", loc="left")
+    x = np.arange(len(data))
+    for offset, label, color, idx in ((-0.17, "Strong", BLUE, 1), (0.17, "Weak", ORANGE, 2)):
+        for i, row in enumerate(data):
+            vals = row[idx]
+            if len(vals) < 3:
+                continue
+            ax.scatter([i + offset] * len(vals), vals, color=color, s=40, alpha=0.6, zorder=3)
+            ax.hlines(mean(vals), i + offset - 0.12, i + offset + 0.12, color=color, lw=2.5, zorder=4,
+                      label=label if i == 0 else None)
+            ax.annotate(f"{mean(vals):.2f}%", (i + offset, mean(vals)), xytext=(0, 9),
+                        textcoords="offset points", ha="center", color=color, fontsize=10)
+    ax.set_xticks(x, [m for m, _, _ in data], color=INK)
+    ax.yaxis.set_major_formatter(PercentFormatter(100, 0))
+    ax.legend(frameon=False, ncol=2, loc="upper right")
+    save(fig, "model_comparison")
+
+
 if __name__ == "__main__":
     plt.rcParams.update({"axes.titleweight": "bold", "axes.titlepad": 13,
                          "axes.titlesize": 14, "font.size": 11, "lines.linewidth": 2.2,
@@ -164,3 +194,4 @@ if __name__ == "__main__":
     heatmap(acc, patches, depths)
     depth_effect(acc, patches, depths)
     compute_cost(acc, macs, patches, depths)
+    models(rows)
