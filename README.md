@@ -9,7 +9,7 @@ DL, HSE, 2026
 - **Paper:** [Patches Are All You Need?](https://arxiv.org/abs/2201.09792)
 - **Code:** [Original ConvMixer](https://github.com/locuslab/convmixer) | [CIFAR-10 implementation](https://github.com/locuslab/convmixer-cifar10)
 - **Project:** [Pre-registration](preregistration.pdf) | [Decision journal](DECISIONS.md)
-- **Results:** [Training logs](logs/) | [All 46 runs (CSV)](results/summary.csv) | [Throughput](results/throughput_mps.csv) | [LaTeX tables](report/tables/)
+- **Results:** [Training logs](logs/) | [All 49 runs (CSV)](results/summary.csv) | [Throughput](results/throughput_mps.csv) | [LaTeX tables](report/tables/)
 - **Notebook:** [Open in Colab](https://colab.research.google.com/github/SSHwizard07/dl-b8-convmixer/blob/main/notebooks/colab.ipynb) | [View on GitHub](notebooks/colab.ipynb)
 
 ## 2. Original Baseline (R0)
@@ -40,8 +40,8 @@ We set a target of 92% to 93% before training. Both averages fall within that ra
 | Hardware | Software | Precision | Experiments |
 |---|---|---|---|
 | Colab T4, 15 GB | PyTorch 2.11.0+cu130 (R0) | CUDA, AMP | R0 and seeded ConvMixer runs |
-| Apple M3 Max, 36 GB | Python 3.11.9, PyTorch 2.15.0, torchvision 0.29.2 | MPS, FP32 | ConvMixer baseline and patch size × depth |
-| Apple M2, 8 GB | Python 3.12, PyTorch 2.9.1, torchvision 0.24.1 | MPS, FP32 | LR search, ResNet and ViT, weak augmentation, accumulation control and throughput |
+| Apple M3 Max, 36 GB | Python 3.11.9, PyTorch 2.15.0, torchvision 0.29.2 | MPS, FP32 | ConvMixer strong and weak runs, patch size × depth |
+| Apple M2, 8 GB | Python 3.12, PyTorch 2.9.1, torchvision 0.24.1 | MPS, FP32 | LR search, ResNet and ViT, ConvMixer accumulation controls and throughput |
 
 A seeded ConvMixer run took about 28 minutes on the T4 and 21 to 29 minutes on the M3 Max. After reaching the Colab GPU limit, we completed the nine patch and depth runs on the M3 Max in about two hours.
 
@@ -59,7 +59,7 @@ python plot.py
 python report_tables.py
 ```
 
-Each row in [summary.csv](results/summary.csv) links to a log. The 46 runs cover 1,345 epochs. For the eight learning rate trials, `eval_split=holdout` identifies validation scores in the `test_acc_pct` column. Epoch times include evaluation and exclude process startup. We kept both slow epochs in the [MPS seed 2 run](logs/baseline_mps/mps_convmixer_s2_1b5f4fa7.txt).
+Each row in [summary.csv](results/summary.csv) links to a log. The 49 runs cover 1,420 epochs. For the eight learning rate trials, `eval_split=holdout` identifies validation scores in the `test_acc_pct` column. Epoch times include evaluation and exclude process startup. We kept both slow epochs in the [MPS seed 2 run](logs/baseline_mps/mps_convmixer_s2_1b5f4fa7.txt).
 
 </details>
 
@@ -98,7 +98,15 @@ These commands write new ConvMixer logs to `logs/`. The analysis reads the archi
 python run_baselines.py --dry-run
 ```
 
-Without `--dry-run`, the script skips runs with complete logs in the corresponding stage folder. The repository already includes all 30 logs. The stages are `lr_search`, `baselines`, `aug_weak`, `equal_compute` and `accum_check`.
+Without `--dry-run`, the script skips runs with complete logs in the corresponding stage folder. The repository already includes all 30 logs. The default stages are `lr_search`, `baselines`, `aug_weak`, `equal_compute` and `accum_check`.
+
+The three [ConvMixer weak runs on M3 Max](logs/aug_weak_m3/) use a separate stage with the [baseline settings](configs/baseline.json). They took 74.5 minutes in total.
+
+```bash
+caffeinate -i python run_baselines.py --stage aug_weak_m3
+```
+
+To repeat this stage from scratch, use a separate working copy with an empty `logs/aug_weak_m3/` folder. Completed seeds are skipped. A rerun starts any interrupted seed from the first epoch.
 
 Training through [run.py](run.py) records metrics in a local SQLite database. To inspect your own runs, start MLflow from the repository root.
 
@@ -138,24 +146,28 @@ We kept the authors’ peak learning rate for ConvMixer. For each [ResNet and Vi
 
 ### 4.2. Strong vs. weak augmentation (W1)
 
-The strong recipe uses horizontal flips and RandAugment (two operations, magnitude 12). The [weak recipe](logs/aug_weak/) uses random crops with four pixels of padding and horizontal flips.
+The strong recipe uses horizontal flips and RandAugment (two operations, magnitude 12). The weak recipe uses random crops with four pixels of padding and horizontal flips. We kept both recipes on the same machine for each model, with batches of 512 and no gradient accumulation. [ConvMixer](logs/aug_weak_m3/) ran on the M3 Max and [ResNet-44 and ViT](logs/aug_weak/) ran on the M2.
 
 | Model | Strong | Weak | Weak − strong |
 |---|---:|---:|---:|
-| ConvMixer | 92.29 ± 0.12% | 91.04 ± 0.26% | −1.25 pp |
+| ConvMixer | 92.29 ± 0.12% | 91.11 ± 0.08% | −1.19 pp |
 | ResNet-44 | 90.69 ± 0.09% | 90.68 ± 0.16% | −0.01 pp |
 | ViT | 78.93 ± 0.30% | 79.11 ± 0.37% | +0.18 pp |
 
 ![Final test accuracy for each seed and the mean under both augmentation recipes](results/model_comparison.png)
 
-The gap between ConvMixer and ResNet-44 narrowed from 1.60 to 0.36 percentage points. For ConvMixer, the hardware and BatchNorm settings also changed, so we cannot attribute the full difference to augmentation.
+ConvMixer scored higher with strong augmentation on all three seeds. Its lead over ResNet-44 narrowed from 1.60 to **0.43 percentage points** with weak augmentation. We computed differences before rounding the means. Both cropping and RandAugment changed, so the comparison measures their combined effect.
 
 <details>
-<summary>ConvMixer batch sizes and the seed 0 control</summary>
+<summary>ConvMixer results by seed and the M2 control</summary>
 
-The strong runs used batches of 512 on the M3 Max. To fit ConvMixer into the M2’s memory, we accumulated gradients over four microbatches of 128 for the weak runs. Each optimizer step still covered 512 images, but BatchNorm computed statistics separately for each microbatch.
+| Seed | Strong, M3 Max | Weak, M3 Max | Weak − strong |
+|---:|---:|---:|---:|
+| 0 | 92.15% | 91.03% | −1.12 pp |
+| 1 | 92.37% | 91.11% | −1.26 pp |
+| 2 | 92.36% | 91.18% | −1.18 pp |
 
-With seed 0, the [strong control on the M2](logs/accum_check/) reached 92.52%, compared with 90.84% for weak augmentation on the same setup and 92.15% for the strong baseline on the M3 Max.
+We kept the [original weak runs on M2](logs/aug_weak/) as a separate control. They averaged 91.04 ± 0.26%. To fit the model in memory, we accumulated gradients over four groups of 128 images. BatchNorm computed statistics for each group separately. On the M2, seed 0 reached 92.52% with [strong augmentation](logs/accum_check/) and 90.84% with weak augmentation.
 
 </details>
 
@@ -221,5 +233,5 @@ The dotted lines connect models that use the same number of multiply-accumulate 
 
 | Member | Responsibilities |
 |---|---|
-| Цивлин А ([SSHwizard07](https://github.com/SSHwizard07)) | Environment, MLflow, ConvMixer baselines, MAC analysis, patch size and depth |
+| Цивлин А ([SSHwizard07](https://github.com/SSHwizard07)) | Environment, MLflow, ConvMixer baselines and W1 on M3 Max, MAC analysis, patch size and depth |
 | Широкая А ([annashirokaia](https://github.com/annashirokaia)) | Pre-registration, ResNet and ViT, LR search, W1 and W2, throughput, LaTeX tables |

@@ -1,0 +1,28 @@
+Device: mps | PyTorch: 2.15.0 | torchvision: 0.29.2
+Training config: {"accum": 1, "aug": "weak", "batch_size": 512, "clip_norm": false, "conv_ks": 5, "depth": 8, "device": "mps", "epochs": 25, "hdim": 256, "holdout": 0, "jitter": 0.0, "lr_max": 0.05, "model": "convmixer", "name": "ConvMixer", "psize": 2, "ra_m": 12, "ra_n": 2, "reprob": 0.0, "scale": 1.0, "seed": 0, "vit_depth": 5, "vit_dim": 128, "vit_heads": 4, "vit_mlp": 256, "vit_psize": 4, "wd": 0.005, "workers": 2}
+Model: convmixer | Parameters: 594186 | Augmentation: weak
+[ConvMixer] Epoch: 0 | Train Acc: 0.4611, Test Acc: 0.5175, Time: 54.4, lr: 0.005000
+[ConvMixer] Epoch: 1 | Train Acc: 0.6716, Test Acc: 0.6286, Time: 49.2, lr: 0.010000
+[ConvMixer] Epoch: 2 | Train Acc: 0.7456, Test Acc: 0.7505, Time: 48.6, lr: 0.015000
+[ConvMixer] Epoch: 3 | Train Acc: 0.7854, Test Acc: 0.7366, Time: 48.8, lr: 0.020000
+[ConvMixer] Epoch: 4 | Train Acc: 0.8100, Test Acc: 0.7274, Time: 50.2, lr: 0.025000
+[ConvMixer] Epoch: 5 | Train Acc: 0.8223, Test Acc: 0.7354, Time: 53.7, lr: 0.030000
+[ConvMixer] Epoch: 6 | Train Acc: 0.8322, Test Acc: 0.7604, Time: 53.1, lr: 0.035000
+[ConvMixer] Epoch: 7 | Train Acc: 0.8425, Test Acc: 0.7572, Time: 55.9, lr: 0.040000
+[ConvMixer] Epoch: 8 | Train Acc: 0.8550, Test Acc: 0.7921, Time: 67.1, lr: 0.045000
+[ConvMixer] Epoch: 9 | Train Acc: 0.8579, Test Acc: 0.7631, Time: 71.8, lr: 0.050000
+[ConvMixer] Epoch: 10 | Train Acc: 0.8696, Test Acc: 0.8182, Time: 65.1, lr: 0.045250
+[ConvMixer] Epoch: 11 | Train Acc: 0.8834, Test Acc: 0.7951, Time: 60.1, lr: 0.040500
+[ConvMixer] Epoch: 12 | Train Acc: 0.8985, Test Acc: 0.8346, Time: 57.5, lr: 0.035750
+[ConvMixer] Epoch: 13 | Train Acc: 0.9126, Test Acc: 0.8638, Time: 56.3, lr: 0.031000
+[ConvMixer] Epoch: 14 | Train Acc: 0.9215, Test Acc: 0.8641, Time: 56.5, lr: 0.026250
+[ConvMixer] Epoch: 15 | Train Acc: 0.9344, Test Acc: 0.8745, Time: 55.9, lr: 0.021500
+[ConvMixer] Epoch: 16 | Train Acc: 0.9454, Test Acc: 0.8849, Time: 55.9, lr: 0.016750
+[ConvMixer] Epoch: 17 | Train Acc: 0.9585, Test Acc: 0.8933, Time: 55.9, lr: 0.012000
+[ConvMixer] Epoch: 18 | Train Acc: 0.9694, Test Acc: 0.9065, Time: 56.3, lr: 0.007250
+[ConvMixer] Epoch: 19 | Train Acc: 0.9791, Test Acc: 0.9128, Time: 58.5, lr: 0.002500
+[ConvMixer] Epoch: 20 | Train Acc: 0.9855, Test Acc: 0.9113, Time: 58.9, lr: 0.002000
+[ConvMixer] Epoch: 21 | Train Acc: 0.9877, Test Acc: 0.9119, Time: 59.9, lr: 0.001500
+[ConvMixer] Epoch: 22 | Train Acc: 0.9887, Test Acc: 0.9111, Time: 60.2, lr: 0.001000
+[ConvMixer] Epoch: 23 | Train Acc: 0.9902, Test Acc: 0.9116, Time: 59.9, lr: 0.000500
+[ConvMixer] Epoch: 24 | Train Acc: 0.9910, Test Acc: 0.9103, Time: 59.6, lr: 0.000000

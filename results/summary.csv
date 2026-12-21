@@ -45,3 +45,6 @@ equal_compute,ViT,mps,FP32,0,,,678666,48400896,91.00,85.76,48.44,3730.2,948e81b1
 equal_compute,ViT,mps,FP32,1,,,678666,48400896,90.79,85.97,48.43,3729.1,6e93eab0,logs/equal_compute/vit_e77_s1_6e93eab0.txt,0.005,strong,77,1,test
 equal_compute,ViT,mps,FP32,2,,,678666,48400896,91.14,85.55,48.42,3728.4,a9755125,logs/equal_compute/vit_e77_s2_a9755125.txt,0.005,strong,77,1,test
 accum_check,ConvMixer,mps,FP32,0,2,8,594186,148113920,93.86,92.52,141.63,3540.7,1e091f98,logs/accum_check/convmixer_accum_s0_1e091f98.txt,0.05,strong,25,4,test
+aug_weak_m3,ConvMixer,mps,FP32,0,2,8,594186,148113920,99.10,91.03,57.17,1429.3,45e1d705,logs/aug_weak_m3/convmixer_weak_s0_45e1d705.txt,0.05,weak,25,1,test
+aug_weak_m3,ConvMixer,mps,FP32,1,2,8,594186,148113920,99.13,91.11,61.36,1534.0,fd7f97eb,logs/aug_weak_m3/convmixer_weak_s1_fd7f97eb.txt,0.05,weak,25,1,test
+aug_weak_m3,ConvMixer,mps,FP32,2,2,8,594186,148113920,99.05,91.18,60.21,1505.2,4ebd9655,logs/aug_weak_m3/convmixer_weak_s2_4ebd9655.txt,0.05,weak,25,1,test
