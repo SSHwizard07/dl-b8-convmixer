@@ -1,0 +1,53 @@
+\begin{longtable}{llllllllll}
+\toprule
+Эксперимент & Модель & Устр. & Сид & p/d & Аугм. & Эпох & lr & Точность, \% & с/эпоху \\
+\midrule
+\endhead
+original & ConvMixer & CUDA & — & 2/8 & strong & 25 & 0{,}050 & 92{,}74 & 50{,}3 \\
+baseline\_cuda & ConvMixer & CUDA & 0 & 2/8 & strong & 25 & 0{,}050 & 92{,}38 & 67{,}7 \\
+baseline\_cuda & ConvMixer & CUDA & 1 & 2/8 & strong & 25 & 0{,}050 & 92{,}26 & 67{,}8 \\
+baseline\_cuda & ConvMixer & CUDA & 2 & 2/8 & strong & 25 & 0{,}050 & 92{,}49 & 67{,}8 \\
+baseline\_mps & ConvMixer & MPS & 0 & 2/8 & strong & 25 & 0{,}050 & 92{,}15 & 49{,}4 \\
+baseline\_mps & ConvMixer & MPS & 1 & 2/8 & strong & 25 & 0{,}050 & 92{,}37 & 48{,}4 \\
+baseline\_mps & ConvMixer & MPS & 2 & 2/8 & strong & 25 & 0{,}050 & 92{,}36 & 67{,}4 \\
+patch\_depth & ConvMixer & MPS & 0 & 2/4 & strong & 25 & 0{,}050 & 91{,}03 & 26{,}2 \\
+patch\_depth & ConvMixer & MPS & 0 & 2/8 & strong & 25 & 0{,}050 & 92{,}15 & 48{,}5 \\
+patch\_depth & ConvMixer & MPS & 0 & 2/16 & strong & 25 & 0{,}050 & 91{,}70 & 122{,}9 \\
+patch\_depth & ConvMixer & MPS & 0 & 4/4 & strong & 25 & 0{,}050 & 87{,}50 & 9{,}4 \\
+patch\_depth & ConvMixer & MPS & 0 & 4/8 & strong & 25 & 0{,}050 & 88{,}30 & 17{,}6 \\
+patch\_depth & ConvMixer & MPS & 0 & 4/16 & strong & 25 & 0{,}050 & 88{,}17 & 33{,}8 \\
+patch\_depth & ConvMixer & MPS & 0 & 8/4 & strong & 25 & 0{,}050 & 77{,}98 & 4{,}6 \\
+patch\_depth & ConvMixer & MPS & 0 & 8/8 & strong & 25 & 0{,}050 & 77{,}77 & 5{,}5 \\
+patch\_depth & ConvMixer & MPS & 0 & 8/16 & strong & 25 & 0{,}050 & 77{,}66 & 10{,}6 \\
+lr\_search & ResNet-44 & MPS & 0 & — & strong & 25 & 0{,}010 & 90{,}78 & 44{,}0 \\
+lr\_search & ResNet-44 & MPS & 0 & — & strong & 25 & 0{,}020 & 91{,}02 & 45{,}4 \\
+lr\_search & ResNet-44 & MPS & 0 & — & strong & 25 & 0{,}050 & 91{,}30 & 42{,}5 \\
+lr\_search & ResNet-44 & MPS & 0 & — & strong & 25 & 0{,}100 & 90{,}88 & 43{,}4 \\
+lr\_search & ViT & MPS & 0 & — & strong & 25 & 0{,}001 & 74{,}04 & 50{,}5 \\
+lr\_search & ViT & MPS & 0 & — & strong & 25 & 0{,}002 & 76{,}54 & 50{,}3 \\
+lr\_search & ViT & MPS & 0 & — & strong & 25 & 0{,}005 & 77{,}16 & 49{,}2 \\
+lr\_search & ViT & MPS & 0 & — & strong & 25 & 0{,}010 & 76{,}74 & 52{,}1 \\
+baselines & ResNet-44 & MPS & 0 & — & strong & 25 & 0{,}050 & 90{,}78 & 51{,}0 \\
+baselines & ResNet-44 & MPS & 1 & — & strong & 25 & 0{,}050 & 90{,}68 & 50{,}2 \\
+baselines & ResNet-44 & MPS & 2 & — & strong & 25 & 0{,}050 & 90{,}61 & 43{,}8 \\
+baselines & ViT & MPS & 0 & — & strong & 25 & 0{,}005 & 79{,}22 & 53{,}2 \\
+baselines & ViT & MPS & 1 & — & strong & 25 & 0{,}005 & 78{,}62 & 53{,}7 \\
+baselines & ViT & MPS & 2 & — & strong & 25 & 0{,}005 & 78{,}95 & 48{,}6 \\
+aug\_weak & ConvMixer & MPS & 0 & 2/8 & weak & 25 & 0{,}050 & 90{,}84 & 142{,}0 \\
+aug\_weak & ConvMixer & MPS & 1 & 2/8 & weak & 25 & 0{,}050 & 91{,}34 & 141{,}7 \\
+aug\_weak & ConvMixer & MPS & 2 & 2/8 & weak & 25 & 0{,}050 & 90{,}95 & 145{,}3 \\
+aug\_weak & ResNet-44 & MPS & 0 & — & weak & 25 & 0{,}050 & 90{,}68 & 36{,}4 \\
+aug\_weak & ResNet-44 & MPS & 1 & — & weak & 25 & 0{,}050 & 90{,}83 & 36{,}7 \\
+aug\_weak & ResNet-44 & MPS & 2 & — & weak & 25 & 0{,}050 & 90{,}52 & 37{,}5 \\
+aug\_weak & ViT & MPS & 0 & — & weak & 25 & 0{,}005 & 78{,}72 & 48{,}7 \\
+aug\_weak & ViT & MPS & 1 & — & weak & 25 & 0{,}005 & 79{,}16 & 48{,}9 \\
+aug\_weak & ViT & MPS & 2 & — & weak & 25 & 0{,}005 & 79{,}46 & 48{,}9 \\
+equal\_compute & ResNet-44 & MPS & 0 & — & strong & 38 & 0{,}050 & 92{,}43 & 37{,}8 \\
+equal\_compute & ResNet-44 & MPS & 1 & — & strong & 38 & 0{,}050 & 91{,}79 & 38{,}0 \\
+equal\_compute & ResNet-44 & MPS & 2 & — & strong & 38 & 0{,}050 & 91{,}74 & 38{,}1 \\
+equal\_compute & ViT & MPS & 0 & — & strong & 77 & 0{,}005 & 85{,}76 & 48{,}4 \\
+equal\_compute & ViT & MPS & 1 & — & strong & 77 & 0{,}005 & 85{,}97 & 48{,}4 \\
+equal\_compute & ViT & MPS & 2 & — & strong & 77 & 0{,}005 & 85{,}55 & 48{,}4 \\
+accum\_check & ConvMixer & MPS & 0 & 2/8 & strong & 25 & 0{,}050 & 92{,}52 & 141{,}6 \\
+\bottomrule
+\end{longtable}
