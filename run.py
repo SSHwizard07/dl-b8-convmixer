@@ -9,6 +9,7 @@ import mlflow
 parser = argparse.ArgumentParser()
 parser.add_argument("--run-name", default="baseline")
 parser.add_argument("--experiment", default="convmixer-cifar10")
+parser.add_argument("--log-dir", default="logs")
 args, extra = parser.parse_known_args()
 
 recipe = json.loads((Path(__file__).parent / "configs/baseline.json").read_text())["recipe"]
@@ -21,7 +22,7 @@ for arg in defaults + extra:
         key, _, value = arg[2:].partition("=")
         params[key] = value or True
 
-Path("logs").mkdir(exist_ok=True)
+Path(args.log_dir).mkdir(parents=True, exist_ok=True)
 mlflow.set_tracking_uri(f"sqlite:///{Path('mlflow.db').resolve()}")
 mlflow.set_experiment(args.experiment)
 
@@ -34,7 +35,7 @@ with mlflow.start_run(run_name=args.run_name) as run:
     mlflow.log_params(params)
     mlflow.set_tag("command", " ".join(cmd))
 
-    log_path = Path("logs") / f"{args.run_name}_{run.info.run_id[:8]}.txt"
+    log_path = Path(args.log_dir) / f"{args.run_name}_{run.info.run_id[:8]}.txt"
 
     with log_path.open("w") as log:
         process = subprocess.Popen(

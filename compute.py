@@ -9,6 +9,13 @@ from itertools import product
 from pathlib import Path
 from statistics import mean
 
+NEW_RUN = re.compile(
+    r"(?P<model>convmixer|resnet44|vit)(?:_lr(?P<lr>[\d.]+)_holdout)?(?:_(?P<aug>weak))?"
+    r"(?:_(?P<accum>accum))?(?:_e(?P<epochs>\d+))?_s(?P<seed>\d+)_(?P<run>[0-9a-f]{8})$"
+)
+NEW_GROUPS = ("lr_search", "baselines", "aug_weak", "equal_compute", "accum_check")
+NAMES = {"convmixer": "ConvMixer", "resnet44": "ResNet-44", "vit": "ViT"}
+
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
 BASE = json.loads((ROOT / "configs/baseline.json").read_text())
@@ -19,9 +26,9 @@ EPOCH = re.compile(
 )
 
 
-def read_epochs(path):
+def read_epochs(path, epochs=BASE["epochs"]):
     rows = EPOCH.findall(path.read_text())
-    if [int(r[0]) for r in rows] != list(range(BASE["epochs"])):
+    if [int(r[0]) for r in rows] != list(range(epochs)):
         raise ValueError(f"Missing, duplicate or out-of-order epochs in {path}")
     values = [tuple(map(float, r[1:])) for r in rows]
     if any(not (0 <= tr <= 1 and 0 <= te <= 1 and sec > 0) for tr, te, sec, _ in values):
@@ -69,7 +76,89 @@ def profile(patch, depth):
     return sum(param.numel() for param in model.parameters()), macs
 
 
-def summarize():
+@lru_cache
+def model_macs(name):
+    import argparse
+    import torch
+    from fvcore.nn import FlopCountAnalysis
+    from fvcore.nn.jit_handles import get_shape
+    from train import build_model
+
+    if name == "convmixer":
+        return profile(BASE["patch_size"], BASE["depth"])[1]
+    args = argparse.Namespace(model=name, vit_dim=128, vit_depth=5, vit_heads=4, vit_mlp=256, vit_psize=4)
+    # In eval mode attention runs as one fused op that fvcore skips.
+    model = build_model(args).train()
+
+    def sdpa(inputs, outputs):
+        b, h, n, d = get_shape(inputs[0])
+        return Counter(attention=2 * b * h * n * n * d)
+
+    with torch.no_grad():
+        analysis = FlopCountAnalysis(model, torch.zeros(1, 3, 32, 32))
+        analysis.set_op_handle("aten::scaled_dot_product_attention", sdpa)
+        analysis.unsupported_ops_warnings(False)
+        analysis.uncalled_modules_warnings(False)
+        counts = analysis.by_operator()
+    macs = int(counts["conv"] + counts["linear"] + counts.get("attention", 0))
+    if name == "vit":
+        # Independent check: patch embedding, projections, MLP, attention, classifier.
+        d, n, mlp, p = 128, 65, 256, 4
+        expected = 64 * 3 * p * p * d + 5 * (4 * d * d * n + 2 * d * mlp * n + 2 * n * n * d) + d * 10
+        if macs != expected:
+            raise ValueError(f"MAC mismatch for ViT: {macs} vs {expected}")
+    return macs
+
+
+def best_lr(model):
+    scores = {}
+    for path in (ROOT / "logs/lr_search").glob(f"{model}_lr*_holdout_s0_*.txt"):
+        rows = EPOCH.findall(path.read_text())
+        if len(rows) == BASE["epochs"]:
+            scores[NEW_RUN.match(path.stem)["lr"]] = float(rows[-1][2])
+    return max(scores, key=scores.get) if scores else None
+
+
+def new_runs(partial=False):
+    lrs = json.loads((ROOT / "configs/baselines_mps.json").read_text())
+    for group in NEW_GROUPS:
+        for path in sorted((ROOT / "logs" / group).glob("*.txt")):
+            match = NEW_RUN.match(path.stem)
+            if match is None:
+                raise ValueError(f"Unexpected log name {path}")
+            m = match.groupdict()
+            text = path.read_text()
+            epochs = int(m["epochs"] or BASE["epochs"])
+            lr = m["lr"] or (lrs["convmixer_lr"] if m["model"] == "convmixer" else best_lr(m["model"]))
+            try:
+                values = read_epochs(path, epochs)
+            except ValueError:
+                if partial:
+                    continue
+                raise
+            times = [r[2] for r in values]
+            yield dict(
+                experiment=group, model=NAMES[m["model"]], device="mps", precision="FP32",
+                seed=int(m["seed"]), patch_size=BASE["patch_size"] if m["model"] == "convmixer" else "",
+                depth=BASE["depth"] if m["model"] == "convmixer" else "",
+                parameters=int(re.search(r"Parameters: (\d+)", text)[1]), macs=model_macs(m["model"]),
+                train_acc_pct=f"{100 * values[-1][0]:.2f}", test_acc_pct=f"{100 * values[-1][1]:.2f}",
+                mean_epoch_s=round(mean(times), 2), total_epoch_s=round(sum(times), 1),
+                run_id_prefix=m["run"], log=path.relative_to(ROOT).as_posix(),
+                lr=float(lr), aug=m["aug"] or "strong", epochs=epochs,
+                accum=4 if m["model"] == "convmixer" and group != "baselines" else 1,
+                eval_split="holdout" if m["lr"] else "test",
+            )
+
+
+def summarize(partial=False):
+    for row in convmixer_runs():
+        yield dict(row, lr=BASE["recipe"]["lr-max"], aug="strong", epochs=BASE["epochs"],
+                   accum=1, eval_split="test")
+    yield from new_runs(partial)
+
+
+def convmixer_runs():
     for group, pattern, device, seed, patch, depth in reported_runs():
         folder = ROOT / "logs" / group
         matches = list(folder.glob(pattern))
@@ -91,7 +180,8 @@ def summarize():
 
 
 if __name__ == "__main__":
-    rows = list(summarize())
+    import sys
+    rows = list(summarize(partial="--partial" in sys.argv))
     RESULTS.mkdir(exist_ok=True)
     with (RESULTS / "summary.csv").open("w", newline="") as out:
         writer = csv.DictWriter(out, fieldnames=rows[0].keys(), lineterminator="\n")
