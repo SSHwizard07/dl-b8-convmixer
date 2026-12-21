@@ -1,0 +1,28 @@
+Device: mps | PyTorch: 2.9.1 | torchvision: 0.24.1
+Holdout: training on 45000 images, evaluating on 5000 held-out train images
+Model: resnet44 | Parameters: 658586 | Augmentation: strong
+[ResNet-44] Epoch: 0 | Train Acc: 0.2640, Test Acc: 0.3516, Time: 39.6, lr: 0.001000
+[ResNet-44] Epoch: 1 | Train Acc: 0.4814, Test Acc: 0.4740, Time: 33.1, lr: 0.002000
+[ResNet-44] Epoch: 2 | Train Acc: 0.5935, Test Acc: 0.4914, Time: 39.5, lr: 0.003000
+[ResNet-44] Epoch: 3 | Train Acc: 0.6518, Test Acc: 0.5682, Time: 42.9, lr: 0.004000
+[ResNet-44] Epoch: 4 | Train Acc: 0.6829, Test Acc: 0.6304, Time: 44.7, lr: 0.005000
+[ResNet-44] Epoch: 5 | Train Acc: 0.7111, Test Acc: 0.6174, Time: 46.5, lr: 0.006000
+[ResNet-44] Epoch: 6 | Train Acc: 0.7303, Test Acc: 0.6914, Time: 46.9, lr: 0.007000
+[ResNet-44] Epoch: 7 | Train Acc: 0.7504, Test Acc: 0.7570, Time: 44.4, lr: 0.008000
+[ResNet-44] Epoch: 8 | Train Acc: 0.7625, Test Acc: 0.7320, Time: 44.0, lr: 0.009000
+[ResNet-44] Epoch: 9 | Train Acc: 0.7749, Test Acc: 0.6912, Time: 45.5, lr: 0.010000
+[ResNet-44] Epoch: 10 | Train Acc: 0.7864, Test Acc: 0.7302, Time: 45.1, lr: 0.009050
+[ResNet-44] Epoch: 11 | Train Acc: 0.8074, Test Acc: 0.8072, Time: 43.9, lr: 0.008100
+[ResNet-44] Epoch: 12 | Train Acc: 0.8178, Test Acc: 0.7960, Time: 44.3, lr: 0.007150
+[ResNet-44] Epoch: 13 | Train Acc: 0.8334, Test Acc: 0.8354, Time: 44.4, lr: 0.006200
+[ResNet-44] Epoch: 14 | Train Acc: 0.8421, Test Acc: 0.8574, Time: 45.5, lr: 0.005250
+[ResNet-44] Epoch: 15 | Train Acc: 0.8538, Test Acc: 0.8454, Time: 49.3, lr: 0.004300
+[ResNet-44] Epoch: 16 | Train Acc: 0.8638, Test Acc: 0.8714, Time: 44.3, lr: 0.003350
+[ResNet-44] Epoch: 17 | Train Acc: 0.8722, Test Acc: 0.8780, Time: 44.8, lr: 0.002400
+[ResNet-44] Epoch: 18 | Train Acc: 0.8825, Test Acc: 0.8968, Time: 44.5, lr: 0.001450
+[ResNet-44] Epoch: 19 | Train Acc: 0.8920, Test Acc: 0.8960, Time: 44.3, lr: 0.000500
+[ResNet-44] Epoch: 20 | Train Acc: 0.8974, Test Acc: 0.9024, Time: 43.8, lr: 0.000400
+[ResNet-44] Epoch: 21 | Train Acc: 0.9003, Test Acc: 0.9032, Time: 41.6, lr: 0.000300
+[ResNet-44] Epoch: 22 | Train Acc: 0.8997, Test Acc: 0.9056, Time: 42.6, lr: 0.000200
+[ResNet-44] Epoch: 23 | Train Acc: 0.9035, Test Acc: 0.9066, Time: 45.1, lr: 0.000100
+[ResNet-44] Epoch: 24 | Train Acc: 0.9055, Test Acc: 0.9078, Time: 49.8, lr: 0.000000

@@ -1,0 +1,28 @@
+Device: mps | PyTorch: 2.9.1 | torchvision: 0.24.1
+Holdout: training on 45000 images, evaluating on 5000 held-out train images
+Model: vit | Parameters: 678666 | Augmentation: strong
+[ViT] Epoch: 0 | Train Acc: 0.2360, Test Acc: 0.3500, Time: 49.9, lr: 0.001000
+[ViT] Epoch: 1 | Train Acc: 0.3478, Test Acc: 0.4632, Time: 44.8, lr: 0.002000
+[ViT] Epoch: 2 | Train Acc: 0.4254, Test Acc: 0.5062, Time: 56.0, lr: 0.003000
+[ViT] Epoch: 3 | Train Acc: 0.4486, Test Acc: 0.5242, Time: 55.2, lr: 0.004000
+[ViT] Epoch: 4 | Train Acc: 0.4590, Test Acc: 0.5140, Time: 53.3, lr: 0.005000
+[ViT] Epoch: 5 | Train Acc: 0.4740, Test Acc: 0.5514, Time: 52.4, lr: 0.006000
+[ViT] Epoch: 6 | Train Acc: 0.4794, Test Acc: 0.5374, Time: 52.3, lr: 0.007000
+[ViT] Epoch: 7 | Train Acc: 0.4870, Test Acc: 0.5492, Time: 52.2, lr: 0.008000
+[ViT] Epoch: 8 | Train Acc: 0.5102, Test Acc: 0.5744, Time: 53.7, lr: 0.009000
+[ViT] Epoch: 9 | Train Acc: 0.5217, Test Acc: 0.6090, Time: 57.8, lr: 0.010000
+[ViT] Epoch: 10 | Train Acc: 0.5475, Test Acc: 0.6338, Time: 53.0, lr: 0.009050
+[ViT] Epoch: 11 | Train Acc: 0.5746, Test Acc: 0.6496, Time: 54.8, lr: 0.008100
+[ViT] Epoch: 12 | Train Acc: 0.5926, Test Acc: 0.6548, Time: 55.3, lr: 0.007150
+[ViT] Epoch: 13 | Train Acc: 0.6114, Test Acc: 0.6912, Time: 54.3, lr: 0.006200
+[ViT] Epoch: 14 | Train Acc: 0.6303, Test Acc: 0.7060, Time: 52.1, lr: 0.005250
+[ViT] Epoch: 15 | Train Acc: 0.6481, Test Acc: 0.7104, Time: 53.0, lr: 0.004300
+[ViT] Epoch: 16 | Train Acc: 0.6636, Test Acc: 0.7262, Time: 54.1, lr: 0.003350
+[ViT] Epoch: 17 | Train Acc: 0.6780, Test Acc: 0.7438, Time: 54.8, lr: 0.002400
+[ViT] Epoch: 18 | Train Acc: 0.6984, Test Acc: 0.7496, Time: 55.4, lr: 0.001450
+[ViT] Epoch: 19 | Train Acc: 0.7155, Test Acc: 0.7602, Time: 50.3, lr: 0.000500
+[ViT] Epoch: 20 | Train Acc: 0.7258, Test Acc: 0.7644, Time: 46.6, lr: 0.000400
+[ViT] Epoch: 21 | Train Acc: 0.7331, Test Acc: 0.7620, Time: 46.3, lr: 0.000300
+[ViT] Epoch: 22 | Train Acc: 0.7382, Test Acc: 0.7676, Time: 46.9, lr: 0.000200
+[ViT] Epoch: 23 | Train Acc: 0.7346, Test Acc: 0.7662, Time: 48.6, lr: 0.000100
+[ViT] Epoch: 24 | Train Acc: 0.7408, Test Acc: 0.7674, Time: 50.0, lr: 0.000000
