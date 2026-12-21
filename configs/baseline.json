@@ -6,6 +6,13 @@
   "batch_size": 512,
   "width": 256,
   "kernel_size": 5,
+  "aug_weak_m3": {
+    "device": "mps",
+    "model": "convmixer",
+    "aug": "weak",
+    "accum": 1,
+    "workers": 2
+  },
   "recipe": {
     "lr-max": 0.05,
     "ra-n": 2,

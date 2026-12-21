@@ -4,6 +4,8 @@ import csv
 from pathlib import Path
 from statistics import mean, stdev
 
+from compute import WEAK_M3, weak_group
+
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "report" / "tables"
 MISSING = r"\pending{считается}"
@@ -53,6 +55,7 @@ def table(name, spec, header, body):
 def main():
     with (ROOT / "results/summary.csv").open() as f:
         rows = list(csv.DictReader(f))
+    weak_groups = {model: weak_group(rows, model) for model in MODELS}
     bench_path = ROOT / "results/throughput_mps.csv"
     bench = {}
     if bench_path.exists():
@@ -90,7 +93,7 @@ def main():
 
     body = []
     for model in MODELS:
-        s, w = strong(rows, model), runs(rows, experiment="aug_weak", model=model)
+        s, w = strong(rows, model), runs(rows, experiment=weak_groups[model], model=model)
         diff = num(mean(acc(w)) - mean(acc(s))) if len(s) == 3 and len(w) == 3 else MISSING
         body.append([model, stat(s), stat(w), diff])
     table("w1", "lccc", r"Модель & Strong, \% & Weak, \% & Weak − strong, п.п.", body)
@@ -107,10 +110,16 @@ def main():
 
     control = runs(rows, experiment="accum_check")
     m3 = [r for r in mps if r["seed"] == "0"]
-    table("accum", "lcc", r"Сид 0, strong & Батч & Точность, \%", [
+    body = [
         ["M3 Max", "512", num(float(m3[0]["test_acc_pct"])) if m3 else MISSING],
         ["M2", r"4 × 128", num(float(control[0]["test_acc_pct"])) if control else MISSING],
-    ])
+    ]
+    if weak_groups["ConvMixer"] == WEAK_M3:
+        for row, group in zip(body, (WEAK_M3, "aug_weak")):
+            row.append(stat(runs(rows, experiment=group, model="ConvMixer")))
+        table("accum", "lccc", r"Устройство & Батч & Strong (сид 0), \% & Weak (3 сида), \%", body)
+    else:
+        table("accum", "lcc", r"Сид 0, strong & Батч & Точность, \%", body)
 
     grid = {int(r["patch_size"]): float(r["test_acc_pct"])
             for r in runs(rows, experiment="patch_depth", depth="8")}
@@ -121,7 +130,7 @@ def main():
           r"Патч & Статья, \% & Δ, п.п. & Мы, \% & Δ, п.п.", body)
 
     order = ("original", "baseline_cuda", "baseline_mps", "patch_depth", "lr_search",
-             "baselines", "aug_weak", "equal_compute", "accum_check")
+             "baselines", "aug_weak", "equal_compute", "accum_check", WEAK_M3)
     body = []
     for r in sorted(rows, key=lambda r: (order.index(r["experiment"]), r["model"], r["seed"])):
         body.append([r["experiment"].replace("_", r"\_"), r["model"], r["device"].upper(), r["seed"] or "—",

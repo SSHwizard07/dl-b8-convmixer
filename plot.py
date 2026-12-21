@@ -8,7 +8,7 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.ticker import PercentFormatter
 
-from compute import BASE, GRID, RESULTS, ROOT, read_epochs
+from compute import BASE, GRID, RESULTS, ROOT, read_epochs, weak_group
 
 INK = "#18283c"
 GRAY = "#516278"
@@ -148,10 +148,10 @@ def compute_cost(acc, macs, patches, depths):
 
 
 def models(rows):
-    groups = [("ConvMixer", "baseline_mps", "aug_weak"), ("ResNet-44", "baselines", "aug_weak"),
-              ("ViT", "baselines", "aug_weak")]
+    groups = [("ConvMixer", "baseline_mps"), ("ResNet-44", "baselines"), ("ViT", "baselines")]
     data = []
-    for model, strong, weak in groups:
+    for model, strong in groups:
+        weak = weak_group(rows, model)
         s = [float(r["test_acc_pct"]) for r in rows if r["experiment"] == strong and r["model"] == model]
         w = [float(r["test_acc_pct"]) for r in rows if r["experiment"] == weak and r["model"] == model]
         data.append((model, s, w))

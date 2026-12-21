@@ -6,6 +6,7 @@ import torchvision.transforms as transforms
 import numpy as np
 import time
 import argparse
+import json
 import random
 
 
@@ -156,6 +157,7 @@ def main():
     if device.type == 'mps' and not torch.backends.mps.is_available():
         parser.error('MPS is unavailable. Check your macOS and PyTorch installation.')
     print(f'Device: {device} | PyTorch: {torch.__version__} | torchvision: {torchvision.__version__}')
+    print("Training config: " + json.dumps(vars(args), sort_keys=True))
 
     if args.seed is not None:
         random.seed(args.seed)

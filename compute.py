@@ -14,6 +14,7 @@ NEW_RUN = re.compile(
     r"(?:_(?P<accum>accum))?(?:_e(?P<epochs>\d+))?_s(?P<seed>\d+)_(?P<run>[0-9a-f]{8})$"
 )
 NEW_GROUPS = ("lr_search", "baselines", "aug_weak", "equal_compute", "accum_check")
+WEAK_M3 = "aug_weak_m3"
 NAMES = {"convmixer": "ConvMixer", "resnet44": "ResNet-44", "vit": "ViT"}
 
 ROOT = Path(__file__).resolve().parent
@@ -24,6 +25,40 @@ EPOCH = re.compile(
     r"Epoch: (\d+) \| Train Acc: ([\d.]+), Test Acc: ([\d.]+), "
     r"Time: ([\d.]+), lr: ([\d.]+)"
 )
+
+
+def weak_m3_params(seed):
+    return {
+        **BASE[WEAK_M3], "seed": seed, "epochs": BASE["epochs"], "batch-size": BASE["batch_size"],
+        "psize": BASE["patch_size"], "depth": BASE["depth"], "hdim": BASE["width"],
+        "conv-ks": BASE["kernel_size"],
+    }
+
+
+def check_weak_m3_log(path, seed):
+    """Verify the effective train.py options, including the recipe injected by run.py."""
+    if seed not in BASE["seeds"]:
+        raise ValueError(f"Unexpected seed in {path}")
+    line = next((s for s in path.read_text().splitlines() if s.startswith("Training config: ")), None)
+    if line is None:
+        raise ValueError(f"Missing training config in {path}")
+    config = json.loads(line.removeprefix("Training config: "))
+    expected = {**BASE["recipe"], **weak_m3_params(seed), "holdout": 0, "clip_norm": False}
+    for key, value in expected.items():
+        if config.get(key.replace("-", "_")) != value:
+            raise ValueError(f"Expected {key}={value} in {path}")
+    return config
+
+
+def weak_group(rows, model):
+    """Use one full ConvMixer cohort for both the figure and the W1 table."""
+    if model == "ConvMixer":
+        seeds = [int(r["seed"]) for r in rows if r["experiment"] == WEAK_M3]
+        if seeds:
+            if sorted(seeds) != sorted(BASE["seeds"]):
+                raise ValueError(f"Expected seeds {BASE['seeds']} for {WEAK_M3}, found {seeds}")
+            return WEAK_M3
+    return "aug_weak"
 
 
 def read_epochs(path, epochs=BASE["epochs"]):
@@ -121,7 +156,8 @@ def best_lr(model):
 
 def new_runs(partial=False):
     lrs = json.loads((ROOT / "configs/baselines_mps.json").read_text())
-    for group in NEW_GROUPS:
+    seen = {}
+    for group in (*NEW_GROUPS, WEAK_M3):
         for path in sorted((ROOT / "logs" / group).glob("*.txt")):
             match = NEW_RUN.match(path.stem)
             if match is None:
@@ -129,24 +165,36 @@ def new_runs(partial=False):
             m = match.groupdict()
             text = path.read_text()
             epochs = int(m["epochs"] or BASE["epochs"])
-            lr = m["lr"] or (lrs["convmixer_lr"] if m["model"] == "convmixer" else best_lr(m["model"]))
             try:
                 values = read_epochs(path, epochs)
             except ValueError:
                 if partial:
                     continue
                 raise
+            seed = int(m["seed"])
+            key = (group, m["model"], seed, float(m["lr"]) if m["lr"] else None)
+            if key in seen:
+                raise ValueError(f"Duplicate runs: {seen[key]} and {path}")
+            seen[key] = path
+            if group == WEAK_M3:
+                if path.stem != f"convmixer_weak_s{seed}_{m['run']}":
+                    raise ValueError(f"Unexpected M3 run name: {path}")
+                config = check_weak_m3_log(path, seed)
+                lr, accum = config["lr_max"], config["accum"]
+            else:
+                lr = m["lr"] or (lrs["convmixer_lr"] if m["model"] == "convmixer" else best_lr(m["model"]))
+                accum = lrs["accum"].get(m["model"], 1) if group in ("aug_weak", "accum_check") else 1
             times = [r[2] for r in values]
             yield dict(
                 experiment=group, model=NAMES[m["model"]], device="mps", precision="FP32",
-                seed=int(m["seed"]), patch_size=BASE["patch_size"] if m["model"] == "convmixer" else "",
+                seed=seed, patch_size=BASE["patch_size"] if m["model"] == "convmixer" else "",
                 depth=BASE["depth"] if m["model"] == "convmixer" else "",
                 parameters=int(re.search(r"Parameters: (\d+)", text)[1]), macs=model_macs(m["model"]),
                 train_acc_pct=f"{100 * values[-1][0]:.2f}", test_acc_pct=f"{100 * values[-1][1]:.2f}",
                 mean_epoch_s=round(mean(times), 2), total_epoch_s=round(sum(times), 1),
                 run_id_prefix=m["run"], log=path.relative_to(ROOT).as_posix(),
                 lr=float(lr), aug=m["aug"] or "strong", epochs=epochs,
-                accum=4 if m["model"] == "convmixer" and group != "baselines" else 1,
+                accum=accum,
                 eval_split="holdout" if m["lr"] else "test",
             )
 
@@ -155,7 +203,10 @@ def summarize(partial=False):
     for row in convmixer_runs():
         yield dict(row, lr=BASE["recipe"]["lr-max"], aug="strong", epochs=BASE["epochs"],
                    accum=1, eval_split="test")
-    yield from new_runs(partial)
+    rows = list(new_runs(partial))
+    if not partial:
+        weak_group(rows, "ConvMixer")
+    yield from rows
 
 
 def convmixer_runs():
