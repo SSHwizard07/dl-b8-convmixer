@@ -1,0 +1,4 @@
+model,device,batch_size,parameters,macs,train_images_per_s,train_epoch_s
+convmixer,mps,128,594186,148113920,375.6,133.1
+resnet44,mps,128,658586,97174144,1385.8,36.1
+vit,mps,128,678666,48400896,1164.8,42.9
