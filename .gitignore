@@ -13,3 +13,8 @@ mlflow.db-*
 mlartifacts/
 mlruns/
 logs/mps-test_*.txt
+runs_m2.out
+report/*.aux
+report/*.log
+report/*.out
+logs/incomplete/
