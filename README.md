@@ -8,7 +8,7 @@ DL, HSE, 2026
 
 - **Paper:** [Patches Are All You Need?](https://arxiv.org/abs/2201.09792)
 - **Code:** [Original ConvMixer](https://github.com/locuslab/convmixer) | [CIFAR-10 implementation](https://github.com/locuslab/convmixer-cifar10)
-- **Project:** [Pre-registration](preregistration.pdf) | [Decision journal](DECISIONS.md)
+- **Project:** [Final report (PDF, Russian)](report.pdf) | [Pre-registration](preregistration.pdf) | [Decision journal](DECISIONS.md)
 - **Results:** [Training logs](logs/) | [All 49 runs (CSV)](results/summary.csv) | [Throughput](results/throughput_mps.csv) | [LaTeX tables](report/tables/)
 - **Notebook:** [Open in Colab](https://colab.research.google.com/github/SSHwizard07/dl-b8-convmixer/blob/main/notebooks/colab.ipynb) | [View on GitHub](notebooks/colab.ipynb)
 
@@ -43,6 +43,8 @@ We set a target of 92% to 93% before training. Both averages fall within that ra
 | Apple M3 Max, 36 GB | Python 3.11.9, PyTorch 2.15.0, torchvision 0.29.2 | MPS, FP32 | ConvMixer strong and weak runs, patch size × depth |
 | Apple M2, 8 GB | Python 3.12, PyTorch 2.9.1, torchvision 0.24.1 | MPS, FP32 | LR search, ResNet and ViT, ConvMixer accumulation controls and throughput |
 
+The original T4 budget estimates were 3.5 hours for LR search and baselines, 2.5 hours for W1 and 2.5 hours for W2. We ran those comparisons on Apple Silicon.
+
 A seeded ConvMixer run took about 28 minutes on the T4 and 21 to 29 minutes on the M3 Max. After reaching the Colab GPU limit, we completed the nine patch and depth runs on the M3 Max in about two hours.
 
 <details>
@@ -58,6 +60,14 @@ python compute.py
 python plot.py
 python report_tables.py
 ```
+
+To rebuild the [report](report/report.tex) after these steps, run the following command from the repository root. We used Tectonic 0.17.0 with Georgia and Arial on macOS. The source falls back to DejaVu Serif and Sans. Different fonts may change page breaks.
+
+```bash
+tectonic report/report.tex
+```
+
+Tables 1–4 and the appendix result tables use the generated LaTeX files. Table 5 lists the individual W2 scores from `baseline_mps` and `equal_compute` in the CSV. Table 6 uses the generated patch comparison. Table 7 compares the measured results with the [pre-registration](preregistration.pdf).
 
 Each row in [summary.csv](results/summary.csv) links to a log. The 49 runs cover 1,420 epochs. For the eight learning rate trials, `eval_split=holdout` identifies validation scores in the `test_acc_pct` column. Epoch times include evaluation and exclude process startup. We kept both slow epochs in the [MPS seed 2 run](logs/baseline_mps/mps_convmixer_s2_1b5f4fa7.txt).
 
